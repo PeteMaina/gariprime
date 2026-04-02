@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GARI PRIME — Kenya's Premium Car Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08080D;
+    --bg2: #0F0F18;
+    --bg3: #14141F;
+    --card: #12121C;
+    --card2: #1A1A28;
+    --red: #E63946;
+    --red2: #FF4D5A;
+    --gold: #F4A619;
+    --gold2: #FFB733;
+    --white: #FFFFFF;
+    --muted: #8A8A9E;
+    --muted2: #5A5A72;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #EEEEF5;
+    --radius: 12px;
+    --radius2: 8px;
+    --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+  h1,h2,h3 { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 48px;
+    background: transparent;
+    transition: var(--transition);
+    backdrop-filter: blur(0px);
+  }
+  nav.scrolled {
+    background: rgba(8,8,13,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 48px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.1em;
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer;
+  }
+  .logo-g {
+    width: 34px; height: 34px;
+    background: var(--red);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; color: white;
+  }
+  .logo-text { color: white; }
+  .logo-text span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 32px; align-items: center;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .nav-links a:hover { color: white; }
+  .nav-cta {
+    display: flex; gap: 12px; align-items: center;
+  }
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: white;
+    padding: 9px 22px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .btn-ghost:hover { border-color: var(--red); color: var(--red); }
+  .btn-primary {
+    background: var(--red);
+    border: none;
+    color: white;
+    padding: 10px 24px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .btn-primary:hover { background: var(--red2); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    flex-direction: column;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift { to { transform: translate(60px, 60px); } }
+  .hero-glow {
+    position: absolute;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(230,57,70,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(244,166,25,0.08) 0%, transparent 70%);
+    top: 30%; right: 10%;
+    animation: pulse 6s ease-in-out infinite reverse;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.6;transform:translate(-50%,-50%) scale(1)} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)} }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+    max-width: 900px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(230,57,70,0.15);
+    border: 1px solid rgba(230,57,70,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--red2);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-size: clamp(56px, 10vw, 120px);
+    line-height: 0.9;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 48px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .hero-sub strong { color: var(--gold); font-weight: 600; }
+
+  /* ─── HERO SEARCH ─── */
+  .hero-search {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: blur(20px);
+    max-width: 780px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .search-tabs {
+    display: flex; gap: 4px;
+    margin-bottom: 16px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+    padding: 4px;
+  }
+  .search-tab {
+    flex: 1; padding: 8px;
+    border: none; background: transparent;
+    color: var(--muted);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .search-tab.active {
+    background: var(--red);
+    color: white;
+  }
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .search-row select, .search-row input {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border2);
+    color: white;
+    padding: 12px 16px;
+    border-radius: var(--radius2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    width: 100%;
+    outline: none;
+    transition: var(--transition);
+    -webkit-appearance: none;
+  }
+  .search-row select:focus, .search-row input:focus {
+    border-color: var(--red);
+  }
+  .search-row select option { background: #1A1A28; }
+  .btn-search {
+    background: var(--red);
+    border: none;
+    color: white;
+    padding: 13px 28px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-search:hover { background: var(--red2); transform: translateY(-2px); }
+  .search-quick {
+    display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;
+  }
+  .quick-tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .quick-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── STATS ─── */
+  .stats-bar {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 48px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .stat-item {
+    text-align: center;
+    position: relative;
+  }
+  .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute; right: 0; top: 20%; height: 60%;
+    width: 1px;
+    background: var(--border);
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: white;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .stat-num span { color: var(--red); }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section { padding: 80px 48px; }
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 48px;
+  }
+  .section-title {
+    font-size: clamp(36px, 5vw, 56px);
+    color: white;
+    line-height: 0.95;
+  }
+  .section-title .accent { color: var(--red); }
+  .section-subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 8px;
+    max-width: 480px;
+  }
+  .section-link {
+    color: var(--red);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: flex; align-items: center; gap: 6px;
+    transition: var(--transition);
+  }
+  .section-link:hover { color: var(--red2); gap: 10px; }
+
+  /* ─── FILTERS ─── */
+  .filters-bar {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px;
+    align-items: center;
+  }
+  .filter-select {
+    background: var(--card2);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: var(--radius2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    transition: var(--transition);
+    -webkit-appearance: none;
+    padding-right: 32px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8A9E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+  .filter-select:hover { border-color: var(--red); }
+  .filter-select option { background: #1A1A28; }
+  .filter-chip {
+    padding: 9px 18px;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--transition);
+  }
+  .filter-chip.active { background: var(--red); border-color: var(--red); color: white; }
+  .filter-chip:hover { border-color: var(--red); color: var(--red); }
+  .filter-chip.active:hover { background: var(--red2); color: white; }
+  .results-count {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .results-count span { color: white; font-weight: 600; }
+
+  /* ─── CAR GRID ─── */
+  .cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .car-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+  }
+  .car-card:hover {
+    border-color: rgba(230,57,70,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(230,57,70,0.1);
+  }
+  .car-img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    background: var(--bg3);
+    position: relative;
+    overflow: hidden;
+  }
+  .car-img-el {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .car-card:hover .car-img-el { transform: scale(1.05); }
+  .car-badges {
+    position: absolute; top: 12px; left: 12px;
+    display: flex; gap: 6px;
+  }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .badge-new { background: var(--red); color: white; }
+  .badge-verified { background: rgba(20,200,100,0.15); border: 1px solid rgba(20,200,100,0.3); color: #14C864; }
+  .badge-hot { background: rgba(244,166,25,0.15); border: 1px solid rgba(244,166,25,0.3); color: var(--gold); }
+  .badge-imported { background: rgba(100,120,255,0.15); border: 1px solid rgba(100,120,255,0.3); color: #8090FF; }
+  .car-compare-btn {
+    position: absolute; top: 12px; right: 12px;
+    width: 32px; height: 32px;
+    background: rgba(8,8,13,0.7);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .car-compare-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .car-compare-btn.added { background: var(--gold); border-color: var(--gold); color: #000; }
+  .car-body {
+    padding: 18px;
+  }
+  .car-make {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--red);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .car-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .car-specs {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .spec {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .spec-icon { font-size: 12px; }
+  .car-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+  .car-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .car-price-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .car-location {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .car-action-btns {
+    display: flex; gap: 8px; margin-top: 14px;
+  }
+  .btn-whatsapp {
+    flex: 1;
+    background: rgba(37,211,102,0.12);
+    border: 1px solid rgba(37,211,102,0.3);
+    color: #25D366;
+    padding: 9px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-whatsapp:hover { background: rgba(37,211,102,0.2); }
+  .btn-view-detail {
+    flex: 1;
+    background: var(--red);
+    border: none;
+    color: white;
+    padding: 9px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-view-detail:hover { background: var(--red2); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    max-width: 960px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.3s ease;
+    position: relative;
+  }
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px; z-index: 10;
+    width: 36px; height: 36px;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--border2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: white;
+    font-size: 18px;
+    transition: var(--transition);
+  }
+  .modal-close:hover { background: var(--red); border-color: var(--red); }
+  .modal-gallery {
+    position: relative;
+    height: 360px;
+    overflow: hidden;
+    border-radius: 20px 20px 0 0;
+  }
+  .modal-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-thumbs {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px;
+  }
+  .gallery-thumb {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .gallery-thumb.active { background: var(--red); transform: scale(1.3); }
+  .gallery-nav {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--border2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: white;
+    font-size: 16px;
+    transition: var(--transition);
+  }
+  .gallery-nav:hover { background: var(--red); }
+  .gallery-prev { left: 16px; }
+  .gallery-next { right: 16px; }
+  .modal-body {
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 32px;
+  }
+  .modal-title-group { margin-bottom: 24px; }
+  .modal-make { font-size: 13px; color: var(--red); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+  .modal-name { font-size: 32px; font-weight: 800; color: white; line-height: 1.1; margin: 6px 0; }
+  .modal-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .modal-specs-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px; margin-bottom: 28px;
+  }
+  .spec-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    padding: 14px;
+    text-align: center;
+  }
+  .spec-card-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: white;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .spec-card-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+  .modal-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .modal-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 24px;
+  }
+  .modal-feature {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text);
+  }
+  .modal-feature::before {
+    content: '';
+    width: 16px; height: 16px;
+    background: rgba(20,200,100,0.15);
+    border: 1px solid rgba(20,200,100,0.3);
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l3 3 5-6' stroke='%2314C864' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  .modal-sidebar {
+    border-left: 1px solid var(--border);
+    padding-left: 32px;
+  }
+  .price-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .price-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .price-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .price-mpesa {
+    margin-top: 14px;
+    padding: 12px;
+    background: rgba(244,166,25,0.08);
+    border: 1px solid rgba(244,166,25,0.2);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .financing-calc { margin-top: 16px; }
+  .calc-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .calc-slider {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border2);
+    outline: none;
+    margin-bottom: 12px;
+  }
+  .calc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--red);
+    cursor: pointer;
+  }
+  .calc-result {
+    font-family: 'Space Mono', monospace;
+    font-size: 15px;
+    color: white;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .modal-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .btn-call {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: white;
+    padding: 13px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    text-decoration: none;
+  }
+  .btn-call:hover { border-color: white; }
+  .ntsa-trust {
+    margin-top: 16px;
+    padding: 12px;
+    background: rgba(100,120,255,0.08);
+    border: 1px solid rgba(100,120,255,0.2);
+    border-radius: 8px;
+    font-size: 12px;
+    color: #8090FF;
+    display: flex; align-items: flex-start; gap: 8px;
+    line-height: 1.5;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 60px;
+  }
+  .step {
+    padding: 40px;
+    position: relative;
+    text-align: left;
+  }
+  .step:not(:last-child) {
+    border-right: 1px solid var(--border);
+  }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(230,57,70,0.12);
+    line-height: 1;
+    position: absolute;
+    top: 24px; right: 32px;
+  }
+  .step-icon {
+    width: 52px; height: 52px;
+    background: rgba(230,57,70,0.12);
+    border: 1px solid rgba(230,57,70,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .step h3 {
+    font-size: 22px;
+    color: white;
+    margin-bottom: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+  }
+  .step p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── SELL SECTION ─── */
+  .sell-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .sell-left { }
+  .sell-perks { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+  .perk {
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .perk-icon {
+    width: 44px; height: 44px;
+    background: rgba(244,166,25,0.1);
+    border: 1px solid rgba(244,166,25,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .perk-text h4 { font-size: 15px; font-weight: 700; color: white; margin-bottom: 4px; }
+  .perk-text p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ─── FORM ─── */
+  .sell-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .form-steps-nav {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+  .form-step-tab {
+    flex: 1; padding: 16px 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    cursor: default;
+    transition: var(--transition);
+  }
+  .form-step-tab.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+    background: rgba(230,57,70,0.04);
+  }
+  .form-step-tab.done { color: #14C864; border-bottom-color: #14C864; }
+  .form-panel { padding: 32px; display: none; }
+  .form-panel.active { display: block; }
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: var(--radius2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition);
+    -webkit-appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(230,57,70,0.1);
+  }
+  .form-select option { background: #1A1A28; }
+  .form-textarea { height: 100px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%;
+    background: var(--red);
+    border: none;
+    color: white;
+    padding: 14px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--red2); }
+  .form-prev {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    padding: 12px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+    margin-top: 10px;
+  }
+  .form-prev:hover { border-color: white; color: white; }
+  .upload-area {
+    border: 2px dashed var(--border2);
+    border-radius: var(--radius);
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .upload-area:hover { border-color: var(--red); background: rgba(230,57,70,0.03); }
+  .upload-area p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .upload-icon { font-size: 36px; margin-bottom: 8px; }
+
+  /* ─── COMPARE ─── */
+  .compare-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .compare-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 500;
+    background: rgba(15,15,24,0.97);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border2);
+    padding: 16px 48px;
+    display: flex; align-items: center; gap: 20px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  .compare-bar.visible { transform: translateY(0); }
+  .compare-bar-label {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: white;
+    white-space: nowrap;
+  }
+  .compare-slots {
+    display: flex; gap: 12px; flex: 1;
+  }
+  .compare-slot {
+    flex: 1;
+    max-width: 200px;
+    background: var(--card2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius2);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 46px;
+  }
+  .compare-slot.filled { color: white; border-color: var(--gold); }
+  .compare-slot-remove {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 16px;
+    transition: var(--transition);
+    background: none; border: none;
+    padding: 0 0 0 8px;
+  }
+  .compare-slot-remove:hover { color: var(--red); }
+  .btn-compare-now {
+    background: var(--gold);
+    border: none;
+    color: #000;
+    padding: 11px 24px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .btn-compare-now:hover { background: var(--gold2); }
+  .btn-compare-clear {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    padding: 10px 16px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .btn-compare-clear:hover { border-color: var(--red); color: var(--red); }
+
+  /* ─── COMPARE TABLE MODAL ─── */
+  .compare-table-wrap {
+    overflow-x: auto;
+    margin-top: 24px;
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .compare-table th, .compare-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .compare-table th {
+    background: var(--bg3);
+    font-weight: 700;
+    color: white;
+    font-size: 15px;
+    position: sticky; top: 0; z-index: 1;
+  }
+  .compare-table td:first-child {
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    background: var(--bg3);
+    width: 160px;
+    position: sticky; left: 0;
+  }
+  .compare-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .compare-winner {
+    color: #14C864;
+    font-weight: 700;
+  }
+
+  /* ─── TRUST SECTION ─── */
+  .trust-section {
+    background: linear-gradient(135deg, var(--bg2) 0%, rgba(230,57,70,0.05) 100%);
+    border-top: 1px solid var(--border);
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .trust-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: var(--transition);
+  }
+  .trust-card:hover { border-color: rgba(230,57,70,0.3); transform: translateY(-2px); }
+  .trust-icon { font-size: 28px; margin-bottom: 16px; }
+  .trust-card h4 { font-size: 16px; font-weight: 700; color: white; margin-bottom: 8px; }
+  .trust-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .testimonial-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+  .testimonial-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 14px; font-weight: 700; color: white; }
+  .author-detail { font-size: 12px; color: var(--muted); }
+
+  /* ─── CTA BAND ─── */
+  .cta-band {
+    background: var(--red);
+    padding: 64px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band::before {
+    content: 'GARI PRIME';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.04);
+    white-space: nowrap;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    letter-spacing: 0.1em;
+    pointer-events: none;
+  }
+  .cta-band h2 {
+    font-size: clamp(36px, 6vw, 72px);
+    color: white;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .cta-band p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    max-width: 500px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+  .cta-buttons {
+    display: flex; gap: 16px; justify-content: center;
+    position: relative;
+  }
+  .btn-cta-white {
+    background: white;
+    border: none;
+    color: var(--red);
+    padding: 14px 32px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .btn-cta-white:hover { background: rgba(255,255,255,0.9); transform: translateY(-2px); }
+  .btn-cta-outline {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.5);
+    color: white;
+    padding: 14px 32px;
+    border-radius: var(--radius2);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .btn-cta-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 64px 48px 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 16px;
+    line-height: 1.7;
+    max-width: 260px;
+  }
+  .footer-socials { display: flex; gap: 12px; margin-top: 20px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .social-btn:hover { border-color: var(--red); color: var(--red); }
+  .footer-col h5 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .footer-col a, .footer-col p {
+    display: block;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .footer-col a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-bottom p { font-size: 13px; color: var(--muted); }
+  .footer-trust-badges { display: flex; gap: 16px; align-items: center; }
+  .trust-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+  }
+
+  /* ─── NOTIFICATIONS ─── */
+  .toast {
+    position: fixed;
+    bottom: 90px; right: 24px;
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    font-size: 14px;
+    color: white;
+    z-index: 2000;
+    transform: translateX(120%);
+    transition: transform 0.3s ease;
+    max-width: 300px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .toast.show { transform: translateX(0); }
+  .toast-success { border-left: 3px solid #14C864; }
+  .toast-error { border-left: 3px solid var(--red); }
+  .toast-info { border-left: 3px solid var(--gold); }
+
+  /* ─── MOBILE MENU ─── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none; border: none; padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 22px; height: 2px;
+    background: white;
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  /* ─── LOADING ─── */
+  .skeleton {
+    background: linear-gradient(90deg, var(--card) 0%, var(--card2) 50%, var(--card) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+  }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav.scrolled { padding: 12px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .section { padding: 60px 24px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 24px; }
+    .stat-item::after { display: none; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .step:not(:last-child) { border-right: none; border-bottom: 1px solid var(--border); }
+    .sell-section { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .modal-body { grid-template-columns: 1fr; }
+    .modal-sidebar { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 24px; }
+    .search-row { grid-template-columns: 1fr 1fr; }
+    .compare-bar { padding: 16px 24px; flex-wrap: wrap; }
+    .hero-search { padding: 16px; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .modal-specs-grid { grid-template-columns: repeat(2, 1fr); }
+    .cta-band { padding: 48px 24px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .trust-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .modal-features { grid-template-columns: 1fr; }
+    .search-row { grid-template-columns: 1fr; }
+    .cars-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 64px; }
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── FORM SUCCESS ─── */
+  .form-success {
+    text-align: center;
+    padding: 48px 32px;
+    display: none;
+  }
+  .form-success.show { display: block; }
+  .success-icon {
+    width: 72px; height: 72px;
+    background: rgba(20,200,100,0.1);
+    border: 2px solid rgba(20,200,100,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 24px;
+  }
+  .form-success h3 { font-size: 24px; color: white; margin-bottom: 12px; }
+  .form-success p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ─── MARKET TICKER ─── */
+  .market-ticker {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker-item {
+    display: inline-block;
+    padding: 0 32px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+  .ticker-item span { color: #14C864; }
+  .ticker-item .down { color: var(--red); }
+
+  /* ─── SECTION DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 48px;
+  }
+
+  /* ─── HIDDEN ─── */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="scrollToSection('hero')">
+    <div class="logo-g">G</div>
+    <span class="logo-text">GARI<span>PRIME</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#listings" onclick="scrollToSection('listings')">Buy a Car</a></li>
+    <li><a href="#sell" onclick="scrollToSection('sell')">Sell Your Car</a></li>
+    <li><a href="#how" onclick="scrollToSection('how')">How It Works</a></li>
+    <li><a href="#trust" onclick="scrollToSection('trust')">Why Us</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-ghost" onclick="scrollToSection('sell')">List Your Car</button>
+    <button class="btn-primary" onclick="openSellModal()">📞 Get a Valuation</button>
+  </div>
+  <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇰🇪 Kenya's Smartest Car Marketplace — Trusted by 12,000+ Kenyans</div>
+    <h1>DRIVE<br><span>YOUR</span><br>DREAM.</h1>
+    <p class="hero-sub">
+      Buy &amp; sell verified cars across Kenya. <strong>NTSA-checked</strong>, fraud-protected, 
+      <strong>M-Pesa</strong> financing available. Nairobi, Mombasa, Kisumu &amp; beyond.
+    </p>
+    <div class="hero-search">
+      <div class="search-tabs">
+        <button class="search-tab active" onclick="setSearchTab(this,'buy')">Buy a Car</button>
+        <button class="search-tab" onclick="setSearchTab(this,'sell')">Sell My Car</button>
+        <button class="search-tab" onclick="setSearchTab(this,'import')">Import from Japan</button>
+      </div>
+      <div class="search-row">
+        <select id="hero-make" onchange="updateHeroSearch()">
+          <option value="">Any Make</option>
+          <option>Toyota</option>
+          <option>Subaru</option>
+          <option>Nissan</option>
+          <option>Honda</option>
+          <option>Mazda</option>
+          <option>BMW</option>
+          <option>Mercedes-Benz</option>
+          <option>Mitsubishi</option>
+          <option>Volkswagen</option>
+          <option>Audi</option>
+        </select>
+        <select id="hero-budget">
+          <option value="">Max Budget</option>
+          <option value="1000000">KSh 1M</option>
+          <option value="1500000">KSh 1.5M</option>
+          <option value="2000000">KSh 2M</option>
+          <option value="3000000">KSh 3M</option>
+          <option value="5000000">KSh 5M</option>
+          <option value="999999999">KSh 5M+</option>
+        </select>
+        <select id="hero-body">
+          <option value="">Body Type</option>
+          <option>SUV</option>
+          <option>Sedan</option>
+          <option>Hatchback</option>
+          <option>Station Wagon</option>
+          <option>Pickup</option>
+          <option>Van</option>
+          <option>Coupe</option>
+        </select>
+        <button class="btn-search" onclick="doHeroSearch()">
+          🔍 Search
+        </button>
+      </div>
+      <div class="search-quick">
+        <span style="font-size:12px; color:var(--muted); margin-right:4px;">Popular:</span>
+        <span class="quick-tag" onclick="quickSearch('Toyota Aqua')">Toyota Aqua</span>
+        <span class="quick-tag" onclick="quickSearch('Subaru Forester')">Subaru Forester</span>
+        <span class="quick-tag" onclick="quickSearch('Toyota RAV4')">Toyota RAV4</span>
+        <span class="quick-tag" onclick="quickSearch('Honda Fit')">Honda Fit</span>
+        <span class="quick-tag" onclick="quickSearch('Toyota Prado')">Toyota Prado</span>
+        <span class="quick-tag" onclick="quickSearch('Nissan X-Trail')">Nissan X-Trail</span>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute; bottom:32px; left:50%; transform:translateX(-50%); text-align:center; z-index:2; animation: bounce 2s ease-in-out infinite;">
+    <div style="font-size:12px; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.1em;">Scroll to explore</div>
+    <div style="color:var(--muted); font-size:20px;">↓</div>
+  </div>
+</section>
+
+<style>@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }</style>
+
+<!-- ═══ MARKET TICKER ═══ -->
+<div class="market-ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">TOYOTA AQUA 2018 &nbsp;·&nbsp; <span>KSh 1.35M</span></span>
+    <span class="ticker-item">SUBARU FORESTER 2019 &nbsp;·&nbsp; <span>KSh 2.8M</span></span>
+    <span class="ticker-item">NISSAN X-TRAIL 2018 &nbsp;·&nbsp; <span>KSh 2.4M</span></span>
+    <span class="ticker-item">TOYOTA RAV4 2020 &nbsp;·&nbsp; <span>KSh 3.9M</span></span>
+    <span class="ticker-item">BMW 320i 2019 &nbsp;·&nbsp; <span>KSh 3.4M</span></span>
+    <span class="ticker-item">TOYOTA PRADO 2016 &nbsp;·&nbsp; <span>KSh 5.2M</span></span>
+    <span class="ticker-item">HONDA FIT 2017 &nbsp;·&nbsp; <span class="down">KSh 1.1M ↓</span></span>
+    <span class="ticker-item">TOYOTA FIELDER 2018 &nbsp;·&nbsp; <span>KSh 1.9M</span></span>
+    <span class="ticker-item">MAZDA DEMIO 2017 &nbsp;·&nbsp; <span class="down">KSh 980K ↓</span></span>
+    <span class="ticker-item">TOYOTA HARRIER 2019 &nbsp;·&nbsp; <span>KSh 4.1M</span></span>
+    <span class="ticker-item">TOYOTA AQUA 2018 &nbsp;·&nbsp; <span>KSh 1.35M</span></span>
+    <span class="ticker-item">SUBARU FORESTER 2019 &nbsp;·&nbsp; <span>KSh 2.8M</span></span>
+    <span class="ticker-item">NISSAN X-TRAIL 2018 &nbsp;·&nbsp; <span>KSh 2.4M</span></span>
+    <span class="ticker-item">TOYOTA RAV4 2020 &nbsp;·&nbsp; <span>KSh 3.9M</span></span>
+    <span class="ticker-item">BMW 320i 2019 &nbsp;·&nbsp; <span>KSh 3.4M</span></span>
+    <span class="ticker-item">TOYOTA PRADO 2016 &nbsp;·&nbsp; <span>KSh 5.2M</span></span>
+    <span class="ticker-item">HONDA FIT 2017 &nbsp;·&nbsp; <span class="down">KSh 1.1M ↓</span></span>
+    <span class="ticker-item">TOYOTA FIELDER 2018 &nbsp;·&nbsp; <span>KSh 1.9M</span></span>
+    <span class="ticker-item">MAZDA DEMIO 2017 &nbsp;·&nbsp; <span class="down">KSh 980K ↓</span></span>
+    <span class="ticker-item">TOYOTA HARRIER 2019 &nbsp;·&nbsp; <span>KSh 4.1M</span></span>
+  </div>
+</div>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats-bar fade-in">
+  <div class="stat-item">
+    <div class="stat-num">4<span>,</span>800<span>+</span></div>
+    <div class="stat-label">Cars Listed Nationwide</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">12<span>,</span>000<span>+</span></div>
+    <div class="stat-label">Happy Buyers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">47<span>+</span></div>
+    <div class="stat-label">Towns &amp; Cities</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span>KSh</span> 0</div>
+    <div class="stat-label">Listing Fee — Free Forever</div>
+  </div>
+</div>
+
+<!-- ═══ LISTINGS ═══ -->
+<section class="section" id="listings">
+  <div class="section-header fade-in">
+    <div>
+      <div class="section-title">FEATURED<br><span class="accent">VEHICLES</span></div>
+      <div class="section-subtitle">Verified cars from trusted sellers across Kenya. Every listing NTSA-checked and fraud-screened.</div>
+    </div>
+    <a class="section-link" href="#" onclick="showAllCars()">View All Cars →</a>
+  </div>
+  <div class="filters-bar fade-in">
+    <select class="filter-select" id="filter-make" onchange="applyFilters()">
+      <option value="">All Makes</option>
+      <option>Toyota</option>
+      <option>Subaru</option>
+      <option>Nissan</option>
+      <option>Honda</option>
+      <option>Mazda</option>
+      <option>BMW</option>
+      <option>Mercedes-Benz</option>
+      <option>Mitsubishi</option>
+    </select>
+    <select class="filter-select" id="filter-body" onchange="applyFilters()">
+      <option value="">All Types</option>
+      <option>SUV</option>
+      <option>Sedan</option>
+      <option>Hatchback</option>
+      <option>Station Wagon</option>
+    </select>
+    <select class="filter-select" id="filter-price" onchange="applyFilters()">
+      <option value="">Any Price</option>
+      <option value="1500000">Under KSh 1.5M</option>
+      <option value="2500000">Under KSh 2.5M</option>
+      <option value="4000000">Under KSh 4M</option>
+      <option value="6000000">Under KSh 6M</option>
+    </select>
+    <select class="filter-select" id="filter-fuel" onchange="applyFilters()">
+      <option value="">Any Fuel</option>
+      <option>Petrol</option>
+      <option>Hybrid</option>
+      <option>Diesel</option>
+    </select>
+    <button class="filter-chip active" id="chip-all" onclick="filterChip(this,'')">All</button>
+    <button class="filter-chip" id="chip-verified" onclick="filterChip(this,'verified')">✓ Verified</button>
+    <button class="filter-chip" id="chip-new" onclick="filterChip(this,'new')">New Arrivals</button>
+    <button class="filter-chip" id="chip-hot" onclick="filterChip(this,'hot')">🔥 Hot Deals</button>
+    <div class="results-count"><span id="results-num">12</span> results</div>
+  </div>
+  <div class="cars-grid" id="cars-grid">
+    <!-- Populated by JS -->
+  </div>
+  <div style="text-align:center; margin-top:40px;">
+    <button class="btn-ghost" onclick="loadMoreCars()" id="load-more-btn" style="padding:14px 40px; font-size:14px;">
+      Load More Cars
+    </button>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="section how-section" id="how">
+  <div class="section-header fade-in">
+    <div>
+      <div class="section-title">HOW IT<br><span class="accent">WORKS</span></div>
+      <div class="section-subtitle">Simple. Fast. Transparent. The Gari Prime way.</div>
+    </div>
+  </div>
+  <div class="steps-grid">
+    <div class="step fade-in">
+      <div class="step-num">01</div>
+      <div class="step-icon">🔍</div>
+      <h3>SEARCH & DISCOVER</h3>
+      <p>Browse thousands of verified listings. Filter by make, price, location, fuel type and more. AI-powered recommendations show you the best matches first.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">02</div>
+      <div class="step-icon">🛡️</div>
+      <h3>VERIFY & INSPECT</h3>
+      <p>Every car comes with an NTSA logbook check, auction sheet from Japan, odometer verification, and our 150-point inspection report. Zero surprises.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">03</div>
+      <div class="step-icon">💳</div>
+      <h3>PAY & DRIVE</h3>
+      <p>Secure payment via M-Pesa, bank transfer, or financing through our partner banks. Same-day ownership transfer assistance. Delivery across Kenya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SELL YOUR CAR ═══ -->
+<section class="section" id="sell" style="background: var(--bg2); border-top: 1px solid var(--border);">
+  <div class="sell-section">
+    <div class="sell-left fade-in">
+      <div class="hero-badge" style="margin-bottom:24px;">Free to List &amp; Zero Commission on First Sale</div>
+      <div class="section-title">SELL YOUR<br>CAR <span class="accent">FAST.</span></div>
+      <p class="section-subtitle" style="margin-top:16px;">
+        Get up to <strong style="color:var(--gold);">47% more</strong> than traditional dealer trade-ins. 
+        Average time to sell: <strong style="color:white;">6 days</strong>. Reach 12,000+ active buyers today.
+      </p>
+      <div class="sell-perks">
+        <div class="perk">
+          <div class="perk-icon">🆓</div>
+          <div class="perk-text">
+            <h4>Free Listing, No Hidden Fees</h4>
+            <p>List your car for free. We charge zero commission on your first sale. Small fee on subsequent listings only.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">📸</div>
+          <div class="perk-text">
+            <h4>Professional Photography</h4>
+            <p>Book a free photo session at any of our 6 partner studios in Nairobi, Mombasa &amp; Kisumu. Listings with pro photos sell 3× faster.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">💰</div>
+          <div class="perk-text">
+            <h4>M-Pesa Escrow Protection</h4>
+            <p>Payments held in secure M-Pesa escrow until both parties confirm. Zero fraud risk for sellers and buyers.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">📋</div>
+          <div class="perk-text">
+            <h4>NTSA Transfer Assistance</h4>
+            <p>Our team handles the full ownership transfer process. We visit NTSA on your behalf. Same-day logbook transfer guaranteed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-in" id="sell-form-container">
+      <div class="sell-form">
+        <div class="form-steps-nav">
+          <div class="form-step-tab active" id="tab-1">1. Car Details</div>
+          <div class="form-step-tab" id="tab-2">2. Condition</div>
+          <div class="form-step-tab" id="tab-3">3. Contact</div>
+        </div>
+        <!-- Panel 1 -->
+        <div class="form-panel active" id="panel-1">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Make / Brand</label>
+              <select class="form-select" id="sell-make">
+                <option>Select Make</option>
+                <option>Toyota</option>
+                <option>Subaru</option>
+                <option>Nissan</option>
+                <option>Honda</option>
+                <option>Mazda</option>
+                <option>BMW</option>
+                <option>Mercedes-Benz</option>
+                <option>Mitsubishi</option>
+                <option>Volkswagen</option>
+                <option>Audi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Model</label>
+              <input class="form-input" type="text" placeholder="e.g. RAV4, Aqua, Fielder">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Year of Manufacture</label>
+              <select class="form-select">
+                <option>Select Year</option>
+                <option>2024</option>
+                <option>2023</option>
+                <option>2022</option>
+                <option>2021</option>
+                <option>2020</option>
+                <option>2019</option>
+                <option>2018</option>
+                <option>2017</option>
+                <option>2016</option>
+                <option>2015</option>
+                <option>2014 &amp; Earlier</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Asking Price (KSh)</label>
+              <input class="form-input" type="number" placeholder="e.g. 1,800,000">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Mileage (km)</label>
+              <input class="form-input" type="number" placeholder="e.g. 65,000">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fuel Type</label>
+              <select class="form-select">
+                <option>Select Fuel</option>
+                <option>Petrol</option>
+                <option>Hybrid</option>
+                <option>Diesel</option>
+                <option>Electric</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location / Town</label>
+            <select class="form-select">
+              <option>Select Location</option>
+              <option>Nairobi — CBD</option>
+              <option>Nairobi — Westlands</option>
+              <option>Nairobi — Karen</option>
+              <option>Nairobi — Hurlingham</option>
+              <option>Mombasa</option>
+              <option>Kisumu</option>
+              <option>Nakuru</option>
+              <option>Eldoret</option>
+              <option>Thika</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="form-submit" onclick="nextStep(2)">Continue → Condition Details</button>
+        </div>
+        <!-- Panel 2 -->
+        <div class="form-panel" id="panel-2">
+          <div class="form-group">
+            <label class="form-label">Overall Condition</label>
+            <select class="form-select">
+              <option>Excellent — Showroom condition</option>
+              <option>Very Good — Minor cosmetic marks only</option>
+              <option>Good — Normal wear for age</option>
+              <option>Fair — Some repairs needed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Transmission</label>
+            <select class="form-select">
+              <option>Automatic</option>
+              <option>Manual</option>
+              <option>CVT</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Engine Size (cc)</label>
+              <input class="form-input" type="text" placeholder="e.g. 1500, 2000">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Drive</label>
+              <select class="form-select">
+                <option>2WD</option>
+                <option>4WD</option>
+                <option>AWD</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description (Optional)</label>
+            <textarea class="form-textarea" placeholder="Describe your car — notable features, recent service, reasons for selling..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload Photos</label>
+            <div class="upload-area" onclick="triggerUpload()">
+              <div class="upload-icon">📷</div>
+              <p><strong>Click to upload photos</strong></p>
+              <p>JPG, PNG up to 10MB each · Min 4 photos recommended</p>
+            </div>
+            <input type="file" id="photo-upload" multiple accept="image/*" style="display:none" onchange="handlePhotoUpload(this)">
+          </div>
+          <button class="form-submit" onclick="nextStep(3)">Continue → Contact Info</button>
+          <button class="form-prev" onclick="nextStep(1)">← Back</button>
+        </div>
+        <!-- Panel 3 -->
+        <div class="form-panel" id="panel-3">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Your Full Name</label>
+              <input class="form-input" type="text" placeholder="John Kamau">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input class="form-input" type="tel" placeholder="0712 345 678">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="john@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp Number (if different)</label>
+            <input class="form-input" type="tel" placeholder="0712 345 678">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Contact Time</label>
+            <select class="form-select">
+              <option>Any time</option>
+              <option>Morning (8am – 12pm)</option>
+              <option>Afternoon (12pm – 5pm)</option>
+              <option>Evening (5pm – 8pm)</option>
+            </select>
+          </div>
+          <div style="padding: 14px; background: rgba(20,200,100,0.06); border: 1px solid rgba(20,200,100,0.2); border-radius: 8px; font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.6;">
+            🔒 Your contact info is private and only shared with verified, interested buyers after you approve each inquiry.
+          </div>
+          <button class="form-submit" onclick="submitSellForm()">🚀 List My Car — It's Free!</button>
+          <button class="form-prev" onclick="nextStep(2)">← Back</button>
+        </div>
+        <!-- Success -->
+        <div class="form-success" id="form-success">
+          <div class="success-icon">✓</div>
+          <h3>Your Car is Listed!</h3>
+          <p>We've received your listing and it will go live within <strong>30 minutes</strong> after our quick verification check.</p>
+          <p style="margin-top:12px;">We'll WhatsApp you a confirmation to your number shortly.</p>
+          <button class="form-submit" style="margin-top:24px; max-width:200px; margin-left:auto; margin-right:auto;" onclick="resetForm()">List Another Car</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST SECTION ═══ -->
+<section class="section trust-section" id="trust">
+  <div class="fade-in">
+    <div class="section-title" style="text-align:center;">WHY <span class="accent">GARI PRIME</span><br>BEATS EVERYTHING ELSE</div>
+    <div class="section-subtitle" style="text-align:center; margin: 12px auto 0; max-width: 560px;">
+      We built every feature around Kenya's unique market realities — not a generic template. Here's what sets us apart.
+    </div>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-card fade-in">
+      <div class="trust-icon">🛡️</div>
+      <h4>NTSA Logbook Verification</h4>
+      <p>Every listed car's registration is cross-checked with NTSA's database in real-time. No stolen cars. No encumbered vehicles. Zero risk.</p>
+    </div>
+    <div class="trust-card fade-in">
+      <div class="trust-icon">🇯🇵</div>
+      <h4>Japan Auction Sheet</h4>
+      <p>For imported cars, we provide the original Japanese auction inspection sheet with verified mileage, condition grade and accident history.</p>
+    </div>
+    <div class="trust-card fade-in">
+      <div class="trust-icon">💳</div>
+      <h4>M-Pesa Escrow Payments</h4>
+      <p>Funds held securely in escrow until you physically receive the car and confirm all details match. Instant reversal if something's off.</p>
+    </div>
+    <div class="trust-card fade-in">
+      <div class="trust-icon">🤝</div>
+      <h4>Seller Verification (KYC)</h4>
+      <p>Every seller is ID-verified via national ID + selfie check. Dealer sellers provide business registration documents. No anonymous listings.</p>
+    </div>
+    <div class="trust-card fade-in">
+      <div class="trust-icon">🔧</div>
+      <h4>150-Point Inspection</h4>
+      <p>Gari Prime certified cars are inspected by our ASK-certified mechanics. Full report shared before purchase. Buy with confidence.</p>
+    </div>
+    <div class="trust-card fade-in">
+      <div class="trust-icon">📦</div>
+      <h4>Nationwide Delivery</h4>
+      <p>Can't travel to Nairobi? We arrange secure car transport to Mombasa, Kisumu, Nakuru, Eldoret and all major towns at competitive rates.</p>
+    </div>
+    <div class="trust-card fade-in">
+      <div class="trust-icon">💰</div>
+      <h4>Car Financing</h4>
+      <p>Up to 80% financing via our partner banks and SACCOs. Apply directly on platform. Decision within 2 hours. No collateral for amounts under KSh 2M.</p>
+    </div>
+    <div class="trust-card fade-in">
+      <div class="trust-icon">📞</div>
+      <h4>Dedicated Support</h4>
+      <p>Human support via call, WhatsApp, or chat — 7 days a week, 7am to 9pm. No bots on initial contact. Real people who know cars in Kenya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="section" style="background:var(--bg2); border-top:1px solid var(--border);">
+  <div class="section-header fade-in">
+    <div>
+      <div class="section-title">WHAT KENYA<br><span class="accent">SAYS.</span></div>
+      <div class="section-subtitle">Over 12,000 verified buyers and sellers trust Gari Prime.</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--gold);">4.9</div>
+      <div>
+        <div style="color:var(--gold);letter-spacing:2px;">★★★★★</div>
+        <div style="font-size:12px;color:var(--muted);">From 2,841 reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"Sold my Toyota Fielder in 4 days. No time-wasters, no lowballers. The buyer came verified, paid through escrow, and NTSA transfer was done same day. Unreal experience."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:rgba(230,57,70,0.15);color:var(--red);">JK</div>
+        <div>
+          <div class="author-name">James Kariuki</div>
+          <div class="author-detail">Seller · Nairobi, Karen</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"Bought a Subaru Forester from Mombasa while I'm in Nairobi. They arranged transport, sent inspection photos and video, and the logbook was clean. I was terrified about online car buying — not anymore."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:rgba(244,166,25,0.15);color:var(--gold);">FW</div>
+        <div>
+          <div class="author-name">Faith Wanjiku</div>
+          <div class="author-detail">Buyer · Nairobi, Westlands</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"The financing process was incredible. Applied at 10am, got approval by 1pm, drove my Toyota RAV4 home that same day. Our SACCO has never been that fast. This is the future of car buying."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:rgba(100,120,255,0.15);color:#8090FF;">DO</div>
+        <div>
+          <div class="author-name">David Otieno</div>
+          <div class="author-detail">Buyer · Kisumu</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★☆</div>
+      <div class="testimonial-text">"I've sold 3 cars on Gari Prime as a dealer. The audience is serious — not browsers. I close deals 60% faster than Cheki. The verified buyer badge on inquiries is a game changer."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:rgba(20,200,100,0.15);color:#14C864;">SK</div>
+        <div>
+          <div class="author-name">Samuel Kamau</div>
+          <div class="author-detail">Dealer · Nairobi, Ngong Road</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"The Japan auction sheet they provided for my Honda Fit showed the original odometer reading from Japan. No wonder I didn't trust the seller's claim of 45,000km — actual was 82,000km. Saved me big time."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:rgba(230,57,70,0.15);color:var(--red);">AN</div>
+        <div>
+          <div class="author-name">Aisha Ndungu</div>
+          <div class="author-detail">Buyer · Nakuru</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-in">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-text">"As a first-time buyer, I was nervous. Their support team walked me through every step over WhatsApp. They even came with me to NTSA to transfer the logbook. I felt like I had a friend in the process."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:rgba(244,166,25,0.15);color:var(--gold);">PN</div>
+        <div>
+          <div class="author-name">Peter Njenga</div>
+          <div class="author-detail">First-time Buyer · Thika</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BAND ═══ -->
+<div class="cta-band">
+  <h2>YOUR NEXT CAR IS<br>ONE CLICK AWAY.</h2>
+  <p>Join 12,000+ Kenyans who've bought and sold smarter with Gari Prime. Free to use. No hidden fees. Always.</p>
+  <div class="cta-buttons">
+    <button class="btn-cta-white" onclick="scrollToSection('listings')">Browse All Cars</button>
+    <button class="btn-cta-outline" onclick="scrollToSection('sell')">Sell My Car Free</button>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:24px;">
+        <div class="logo-g">G</div>
+        <span class="logo-text">GARI<span>PRIME</span></span>
+      </div>
+      <p>Kenya's most trusted car marketplace. Verified listings, fraud protection, M-Pesa escrow, and full NTSA logbook support — all in one platform.</p>
+      <div class="footer-socials">
+        <a class="social-btn" title="Twitter/X">𝕏</a>
+        <a class="social-btn" title="Instagram">📷</a>
+        <a class="social-btn" title="WhatsApp">💬</a>
+        <a class="social-btn" title="YouTube">▶</a>
+        <a class="social-btn" title="TikTok">♪</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Buying</h5>
+      <a onclick="scrollToSection('listings')">Browse All Cars</a>
+      <a>Cars Under KSh 1M</a>
+      <a>SUVs for Sale</a>
+      <a>Japanese Imports</a>
+      <a>Financing Options</a>
+      <a>Car Inspection</a>
+    </div>
+    <div class="footer-col">
+      <h5>Selling</h5>
+      <a onclick="scrollToSection('sell')">List Your Car Free</a>
+      <a>Get a Valuation</a>
+      <a>Dealer Account</a>
+      <a>Photo Studio Booking</a>
+      <a>Seller Guide</a>
+      <a>NTSA Transfer Help</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact Us</h5>
+      <p>📞 0700 GARI PRIME</p>
+      <p>💬 WhatsApp: 0712 000 999</p>
+      <p>📧 hello@gariprime.co.ke</p>
+      <p>📍 The Prism, Upper Hill,<br>&nbsp;&nbsp;&nbsp;&nbsp;Nairobi, Kenya</p>
+      <p style="margin-top:12px;font-size:12px;color:var(--muted2);">Mon – Sat: 7am – 9pm<br>Sun: 9am – 6pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Gari Prime Ltd. All rights reserved. Registered in Kenya.</p>
+    <div class="footer-trust-badges">
+      <div class="trust-badge">🔒 SSL Secured</div>
+      <div class="trust-badge">🇰🇪 NTSA Partner</div>
+      <div class="trust-badge">🏦 CBK Licensed</div>
+    </div>
+    <p><a href="#" style="color:var(--muted);text-decoration:none;margin-right:16px;">Privacy Policy</a><a href="#" style="color:var(--muted);text-decoration:none;margin-right:16px;">Terms of Use</a><a href="#" style="color:var(--muted);text-decoration:none;">Cookie Policy</a></p>
+  </div>
+</footer>
+
+<!-- ═══ CAR DETAIL MODAL ═══ -->
+<div class="modal-overlay" id="car-modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-close" onclick="closeModalDirect()">✕</div>
+    <div class="modal-gallery">
+      <img class="modal-img" id="modal-main-img" src="" alt="Car Image">
+      <div class="gallery-nav gallery-prev" onclick="prevGallery()">‹</div>
+      <div class="gallery-nav gallery-next" onclick="nextGallery()">›</div>
+      <div class="gallery-thumbs" id="gallery-thumbs"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div class="modal-title-group">
+          <div class="modal-make" id="m-make"></div>
+          <div class="modal-name" id="m-name"></div>
+          <div class="modal-badges" id="m-badges"></div>
+        </div>
+        <div class="modal-specs-grid" id="m-specs"></div>
+        <div class="modal-desc" id="m-desc"></div>
+        <div style="font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;">Features & Equipment</div>
+        <div class="modal-features" id="m-features"></div>
+      </div>
+      <div class="modal-sidebar">
+        <div class="price-card">
+          <div class="price-main" id="m-price"></div>
+          <div class="price-sub" id="m-location"></div>
+          <div class="price-mpesa">
+            💳 As low as <strong id="m-monthly">KSh XX,XXX</strong>/mo with financing
+          </div>
+          <div class="financing-calc">
+            <div class="calc-label">Adjust down payment: <span id="dp-pct">20</span>%</div>
+            <input type="range" class="calc-slider" id="dp-slider" min="10" max="50" value="20" oninput="updateCalc()">
+            <div class="calc-result" id="calc-result">— / month</div>
+          </div>
+        </div>
+        <div class="modal-ctas">
+          <button class="btn-primary" style="padding:13px;font-size:14px;width:100%;" onclick="whatsappEnquiry()">
+            💬 WhatsApp Seller
+          </button>
+          <a class="btn-call" href="tel:+254712000999">
+            📞 Call: 0712 000 999
+          </a>
+          <button class="btn-ghost" style="width:100%;padding:12px;" onclick="bookTestDrive()">
+            🚗 Book Test Drive
+          </button>
+          <button class="btn-ghost" style="width:100%;padding:12px;" onclick="applyFinancing()">
+            💰 Apply for Financing
+          </button>
+        </div>
+        <div class="ntsa-trust">
+          <span>🛡️</span>
+          <span>This listing has been NTSA logbook verified. The registration number and ownership details match official records.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ COMPARE MODAL ═══ -->
+<div class="modal-overlay" id="compare-modal" onclick="closeCompareModal(event)">
+  <div class="modal" style="max-width:1100px;">
+    <div class="modal-close" onclick="closeCompareModalDirect()">✕</div>
+    <div style="padding:32px;">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:white;margin-bottom:4px;">COMPARE VEHICLES</div>
+      <div style="font-size:14px;color:var(--muted);margin-bottom:24px;">Side-by-side comparison of your selected cars</div>
+      <div class="compare-table-wrap">
+        <table class="compare-table" id="compare-table"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ COMPARE BAR ═══ -->
+<div class="compare-bar" id="compare-bar">
+  <div class="compare-bar-label">Compare Cars</div>
+  <div class="compare-slots" id="compare-slots"></div>
+  <button class="btn-compare-now" onclick="openCompareModal()" id="compare-now-btn" disabled>Compare Now</button>
+  <button class="btn-compare-clear" onclick="clearCompare()">Clear All</button>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════
+const cars = [
+  {
+    id: 1, make: 'Toyota', model: 'Aqua G', year: 2018, body: 'Hatchback',
+    fuel: 'Hybrid', price: 1350000, mileage: 48000, engine: '1500cc',
+    trans: 'CVT', drive: '2WD', color: 'Pearl White',
+    location: 'Nairobi, Westlands', grade: 'B+',
+    badges: ['verified','imported'],
+    imgs: [
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80',
+      'https://images.unsplash.com/photo-1602292850046-7a11cb1eb1a4?w=800&q=80',
+      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=80'
+    ],
+    desc: 'This stunning Toyota Aqua G (Prius C) is a rare find in Pearl White with low mileage. Japan imported with auction sheet grade B+. Full service history with receipts. Excellent fuel economy — averages 30km/L in city driving. Perfect for Nairobi traffic.',
+    features: ['Apple CarPlay & Android Auto','Reverse Camera with Guidelines','Keyless Entry & Push Start','LED Headlights & DRLs','Cruise Control','Dual Airbags','ABS + EBD','Climate Control AC','Electric Mirrors','Alloy Wheels 16"']
+  },
+  {
+    id: 2, make: 'Subaru', model: 'Forester 2.5XT', year: 2019, body: 'SUV',
+    fuel: 'Petrol', price: 2850000, mileage: 52000, engine: '2500cc Turbo',
+    trans: 'Auto', drive: 'AWD', color: 'Crystal Black',
+    location: 'Nairobi, Karen', grade: 'A',
+    badges: ['verified','hot'],
+    imgs: [
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80',
+      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80',
+      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80'
+    ],
+    desc: 'The Forester XT is the turbocharged powerhouse of the Forester lineup. Japan-spec model with all the premium features. Symmetrical AWD handles Kenyan roads with confidence. Verified with auction grade A — perfect condition inside and out.',
+    features: ['EyeSight Driver Assist','Turbocharged 2.5L Boxer','Symmetrical AWD','Apple CarPlay','Panoramic Sunroof','Harman Kardon Sound','Blind Spot Monitor','Lane Keep Assist','Heated Front Seats','LED Headlights']
+  },
+  {
+    id: 3, make: 'Toyota', model: 'RAV4 Hybrid', year: 2020, body: 'SUV',
+    fuel: 'Hybrid', price: 3950000, mileage: 31000, engine: '2500cc',
+    trans: 'CVT', drive: 'AWD', color: 'Magnetic Gray',
+    location: 'Nairobi, Runda', grade: 'A',
+    badges: ['verified','new'],
+    imgs: [
+      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&q=80',
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80',
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80'
+    ],
+    desc: 'Brand new shape RAV4 Hybrid. Low mileage, one-owner from Japan. Exceptional fuel economy for an SUV — average 18km/L. Full Toyota Safety Sense suite. This is the benchmark mid-size SUV in Kenya and this specimen is in flawless condition.',
+    features: ['Toyota Safety Sense 2.0','9" Touchscreen Infotainment','Wireless Apple CarPlay','360° Parking Cameras','Electric Tailgate','Ventilated Front Seats','Adaptive Cruise Control','LED Projector Headlights','8 Airbags','Power Moonroof']
+  },
+  {
+    id: 4, make: 'Honda', model: 'Fit RS 1.5T', year: 2018, body: 'Hatchback',
+    fuel: 'Petrol', price: 1150000, mileage: 55000, engine: '1500cc Turbo',
+    trans: 'CVT', drive: '2WD', color: 'Milano Red',
+    location: 'Nairobi, Kileleshwa', grade: 'A',
+    badges: ['verified','hot'],
+    imgs: [
+      'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80',
+      'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=800&q=80',
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80'
+    ],
+    desc: 'Rare Honda Fit RS Turbo in striking Milano Red. The RS grade comes with a turbocharged 1.5L engine, sportier suspension tuning, and premium interior trim. Magic seat system makes it incredibly practical despite its compact size.',
+    features: ['Turbocharged 1.5L i-VTEC','Honda Sensing Safety','Magic Seat System','7" Honda Connect Display','Reverse Camera','Paddle Shifters','Sport Mode','RS Sport Grille','LED Headlights','Keyless Push Start']
+  },
+  {
+    id: 5, make: 'Nissan', model: 'X-Trail T32 4WD', year: 2018, body: 'SUV',
+    fuel: 'Petrol', price: 2450000, mileage: 68000, engine: '2000cc',
+    trans: 'CVT', drive: '4WD', color: 'Champagne Silver',
+    location: 'Mombasa, Nyali', grade: 'B+',
+    badges: ['verified'],
+    imgs: [
+      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80',
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80',
+      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&q=80'
+    ],
+    desc: 'Popular family SUV with 7-seat option. This X-Trail is the sporty 4WD variant with intelligent 4WD mode. Clean interior, no accidents per auction sheet. Ideal for growing families who need the extra space and ground clearance for upcountry drives.',
+    features: ['7-Seater Configuration','Intelligent 4WD Mode','Around View Monitor','NissanConnect Infotainment','Dual Zone Climate Control','Motion Activated Tailgate','Intelligent Key','Xenon HID Headlights','Front & Rear Parking Sensors','Roof Rails']
+  },
+  {
+    id: 6, make: 'Toyota', model: 'Land Cruiser Prado TX', year: 2016, body: 'SUV',
+    fuel: 'Diesel', price: 5250000, mileage: 95000, engine: '2800cc D-4D',
+    trans: 'Auto', drive: '4WD', color: 'Bronze Mica',
+    location: 'Nairobi, Muthaiga', grade: 'A-',
+    badges: ['verified'],
+    imgs: [
+      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80',
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80',
+      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=80'
+    ],
+    desc: 'The legendary Prado TX diesel. This 150-series Prado is the go-to vehicle for Kenyan terrain. Turbo diesel for incredible torque on rough terrain. Complete service history at Toyota Kenya. This is a no-nonsense, proven machine.',
+    features: ['2.8L Turbo Diesel (D-4D)','Multi-Terrain Select','Crawl Control','Kinetic Dynamic Suspension','Toyota Land Cruiser Heritage','7-Seater','Rear Differential Lock','Active Height Control','Front & Rear LSD','Air Suspension']
+  },
+  {
+    id: 7, make: 'BMW', model: '320i Sport Line', year: 2019, body: 'Sedan',
+    fuel: 'Petrol', price: 3450000, mileage: 42000, engine: '2000cc Twin-Power Turbo',
+    trans: 'Auto 8spd', drive: '2WD', color: 'Mineral Grey',
+    location: 'Nairobi, Lavington', grade: 'A',
+    badges: ['verified','new'],
+    imgs: [
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80',
+      'https://images.unsplash.com/photo-1551830820-379220e7f9af?w=800&q=80',
+      'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80'
+    ],
+    desc: 'The definitive BMW driving machine. G20 shape 320i Sport Line with the 2.0L TwinPower Turbo producing 184hp. Full BMW ConnectedDrive. Live Cockpit with digital instruments. This is what a luxury sports sedan feels like. Perfect for Nairobi executive.',
+    features: ['2.0L TwinPower Turbo 184hp','8-Speed Steptronic Auto','BMW ConnectedDrive','Live Cockpit Digital Cluster','Harman Kardon Audio (optional)','Sport Line Aero Kit','19" Sport Alloys','Reversing Camera','Sport Steering Wheel','LED Adaptive Headlights']
+  },
+  {
+    id: 8, make: 'Toyota', model: 'Fielder X 4WD', year: 2018, body: 'Station Wagon',
+    fuel: 'Petrol', price: 1900000, mileage: 62000, engine: '1500cc',
+    trans: 'CVT', drive: '4WD', color: 'White Pearl',
+    location: 'Kisumu, Milimani', grade: 'B+',
+    badges: ['verified'],
+    imgs: [
+      'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?w=800&q=80',
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80',
+      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=80'
+    ],
+    desc: 'Kenya\'s most practical estate car. This Fielder X comes with the rarely-found 4WD option, making it unstoppable on muddy upcountry roads. Spacious boot, reliable 1.5L engine, and Toyota\'s legendary reliability record.',
+    features: ['4WD with Centre Diff Lock','Dual Zone AC','DVD/TV/Navigation','ETC Card Reader','Reverse Camera','Roof Rails','Privacy Glass','LED Tail Lights','Alloy Wheels','VVT-i Engine']
+  },
+  {
+    id: 9, make: 'Mazda', model: 'Demio 1.5 Diesel', year: 2017, body: 'Hatchback',
+    fuel: 'Diesel', price: 980000, mileage: 72000, engine: '1500cc Diesel',
+    trans: 'Auto 6spd', drive: '2WD', color: 'Soul Red Crystal',
+    location: 'Nairobi, South C', grade: 'B',
+    badges: ['hot'],
+    imgs: [
+      'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80',
+      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80',
+      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&q=80'
+    ],
+    desc: 'Mazda Demio diesel — the fuel economy king. Averages 30+ km/L on the highway. SKYACTIV-D engine is smooth and torquey. This Soul Red Crystal colour is Mazda\'s award-winning paint. Stylish, economical and underrated.',
+    features: ['SKYACTIV-D 1.5 Diesel','i-ACTIVSENSE Safety','HUD Head-Up Display','Mazda Connect 7" Screen','LED Headlights & Tails','G-Vectoring Control','Smart City Brake','Traffic Sign Recognition','Adaptive Cruise Control','Leather Seats']
+  },
+  {
+    id: 10, make: 'Toyota', model: 'Harrier Z Leather', year: 2019, body: 'SUV',
+    fuel: 'Hybrid', price: 4150000, mileage: 38000, engine: '2000cc Hybrid',
+    trans: 'CVT', drive: 'AWD', color: 'Precious Black',
+    location: 'Nairobi, Parklands', grade: 'A',
+    badges: ['verified','new','imported'],
+    imgs: [
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80',
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80',
+      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80'
+    ],
+    desc: 'The most luxurious Toyota money can buy in Kenya under KSh 5M. Harrier Z Leather edition with the panoramic roof, heated/ventilated seats, and full leather throughout. Hybrid AWD means superb efficiency without compromising on performance.',
+    features: ['Panoramic Moonroof','Ventilated & Heated Leather Seats','JBL Premium Sound 9 Speaker','14" Digital Display Audio','Full Digital Dashboard','Wireless Qi Charging','Rear Privacy Shade','360° Camera System','Pre-Collision System','18" Black Alloy Wheels']
+  },
+  {
+    id: 11, make: 'Subaru', model: 'Legacy B4 2.5i', year: 2018, body: 'Sedan',
+    fuel: 'Petrol', price: 1800000, mileage: 58000, engine: '2500cc Boxer',
+    trans: 'CVT', drive: 'AWD', color: 'Ice Silver',
+    location: 'Nairobi, Ngong Road', grade: 'B+',
+    badges: ['verified'],
+    imgs: [
+      'https://images.unsplash.com/photo-1551830820-379220e7f9af?w=800&q=80',
+      'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80',
+      'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80'
+    ],
+    desc: 'The Subaru Legacy B4 is the sleeper sedan that outperforms its price. 2.5L Boxer engine with AWD traction — perfect for all Kenyan conditions. Comfortable, spacious, and reliable. Subaru owners know the difference.',
+    features: ['2.5L Naturally Aspirated Boxer','Symmetrical AWD','Subaru EyeSight','8" Infotainment System','Apple CarPlay / Android Auto','Dual Zone Climate Control','Reverse Camera','LED Headlights','Blind Spot Detection','18" Alloy Wheels']
+  },
+  {
+    id: 12, make: 'Mercedes-Benz', model: 'C 200 AMG Line', year: 2018, body: 'Sedan',
+    fuel: 'Petrol', price: 4500000, mileage: 44000, engine: '2000cc EQ Boost',
+    trans: '9G-Tronic Auto', drive: '2WD', color: 'Selenite Grey Metallic',
+    location: 'Nairobi, Gigiri', grade: 'A',
+    badges: ['verified','new','hot'],
+    imgs: [
+      'https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=800&q=80',
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80',
+      'https://images.unsplash.com/photo-1551830820-379220e7f9AF?w=800&q=80'
+    ],
+    desc: 'The W205 Mercedes-Benz C-Class is the benchmark executive sedan. AMG Line package adds sporty styling cues throughout. EQ Boost mild-hybrid system improves efficiency. Full MBUX infotainment with AI voice control. This is the definition of refined.',
+    features: ['AMG Line Exterior & Interior','MBUX Infotainment with AI','9G-Tronic 9-Speed Auto','Burmester Sound System','64-Colour Ambient Lighting','Widescreen Cockpit Digital','360° Camera','Pre-Safe Brake Assist','Adaptive Damping System','Keyless-Go with Navi']
+  }
+];
+
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+let compareList = [];
+let activeFilter = '';
+let currentGalleryIdx = 0;
+let currentModalCar = null;
+let displayCount = 12;
+
+// ═══════════════════════════════════════════════
+//  RENDER CARS
+// ═══════════════════════════════════════════════
+function formatPrice(p) {
+  if (p >= 1000000) return 'KSh ' + (p/1000000).toFixed(1).replace('.0','') + 'M';
+  return 'KSh ' + (p/1000).toFixed(0) + 'K';
+}
+function formatPriceFull(p) {
+  return 'KSh ' + p.toLocaleString();
+}
+
+function renderBadge(b) {
+  const map = {
+    verified: '<span class="badge badge-verified">✓ Verified</span>',
+    new: '<span class="badge badge-new">New</span>',
+    hot: '<span class="badge badge-hot">🔥 Hot</span>',
+    imported: '<span class="badge badge-imported">🇯🇵 Import</span>'
+  };
+  return map[b] || '';
+}
+
+function renderCars(list) {
+  const grid = document.getElementById('cars-grid');
+  if (!list.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)"><div style="font-size:36px;margin-bottom:16px">🔍</div><div style="font-size:18px;font-weight:600;color:white;margin-bottom:8px">No results found</div><div>Try adjusting your filters</div></div>';
+    document.getElementById('results-num').textContent = 0;
+    return;
+  }
+  document.getElementById('results-num').textContent = list.length;
+  grid.innerHTML = list.map(car => {
+    const inCompare = compareList.some(c => c.id === car.id);
+    const monthly = Math.round(car.price * 0.8 / 48);
+    return `
+    <div class="car-card" onclick="openCarModal(${car.id})">
+      <div class="car-img" style="position:relative">
+        <img class="car-img-el" src="${car.imgs[0]}" alt="${car.make} ${car.model}" loading="lazy" onerror="this.style.background='var(--bg3)'">
+        <div class="car-badges">
+          ${car.badges.map(renderBadge).join('')}
+        </div>
+        <div class="car-compare-btn ${inCompare?'added':''}" onclick="toggleCompare(event,${car.id})" title="Compare">
+          ${inCompare ? '✓' : '⇄'}
+        </div>
+      </div>
+      <div class="car-body">
+        <div class="car-make">${car.make}</div>
+        <div class="car-name">${car.year} ${car.model}</div>
+        <div class="car-specs">
+          <span class="spec"><span class="spec-icon">⚡</span> ${car.engine}</span>
+          <span class="spec"><span class="spec-icon">🔄</span> ${car.trans}</span>
+          <span class="spec"><span class="spec-icon">⛽</span> ${car.fuel}</span>
+          <span class="spec"><span class="spec-icon">🗺</span> ${car.mileage.toLocaleString()} km</span>
+        </div>
+        <div class="car-footer">
+          <div>
+            <div class="car-price">${formatPrice(car.price)}</div>
+            <div class="car-price-sub">~KSh ${monthly.toLocaleString()}/mo financing</div>
+          </div>
+          <div class="car-location">📍 ${car.location.split(',')[0]}</div>
+        </div>
+        <div class="car-action-btns">
+          <button class="btn-whatsapp" onclick="event.stopPropagation();whatsappCar(${car.id})">
+            💬 WhatsApp
+          </button>
+          <button class="btn-view-detail" onclick="event.stopPropagation();openCarModal(${car.id})">
+            View Details →
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function applyFilters() {
+  const make = document.getElementById('filter-make').value;
+  const body = document.getElementById('filter-body').value;
+  const priceMax = parseInt(document.getElementById('filter-price').value) || Infinity;
+  const fuel = document.getElementById('filter-fuel').value;
+  let filtered = cars.filter(c => {
+    if (make && c.make !== make) return false;
+    if (body && c.body !== body) return false;
+    if (c.price > priceMax) return false;
+    if (fuel && c.fuel !== fuel) return false;
+    if (activeFilter === 'verified' && !c.badges.includes('verified')) return false;
+    if (activeFilter === 'new' && !c.badges.includes('new')) return false;
+    if (activeFilter === 'hot' && !c.badges.includes('hot')) return false;
+    return true;
+  });
+  renderCars(filtered.slice(0, displayCount));
+}
+
+function filterChip(el, filter) {
+  activeFilter = filter;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function showAllCars() {
+  displayCount = 100;
+  applyFilters();
+  scrollToSection('listings');
+  return false;
+}
+
+function loadMoreCars() {
+  displayCount += 6;
+  applyFilters();
+  if (displayCount >= cars.length) {
+    document.getElementById('load-more-btn').style.display = 'none';
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════════════
+function openCarModal(id) {
+  const car = cars.find(c => c.id === id);
+  currentModalCar = car;
+  currentGalleryIdx = 0;
+  document.getElementById('modal-main-img').src = car.imgs[0];
+  document.getElementById('m-make').textContent = car.make;
+  document.getElementById('m-name').textContent = car.year + ' ' + car.model;
+  document.getElementById('m-badges').innerHTML = car.badges.map(renderBadge).join(' ');
+  document.getElementById('m-desc').textContent = car.desc;
+  document.getElementById('m-price').textContent = formatPriceFull(car.price);
+  document.getElementById('m-location').textContent = '📍 ' + car.location + '  ·  Grade: ' + car.grade;
+  document.getElementById('m-specs').innerHTML = `
+    <div class="spec-card"><div class="spec-card-val">${car.year}</div><div class="spec-card-label">Year</div></div>
+    <div class="spec-card"><div class="spec-card-val">${(car.mileage/1000).toFixed(0)}K</div><div class="spec-card-label">Km</div></div>
+    <div class="spec-card"><div class="spec-card-val">${car.fuel}</div><div class="spec-card-label">Fuel</div></div>
+    <div class="spec-card"><div class="spec-card-val">${car.trans}</div><div class="spec-card-label">Gearbox</div></div>
+    <div class="spec-card"><div class="spec-card-val">${car.drive}</div><div class="spec-card-label">Drive</div></div>
+    <div class="spec-card"><div class="spec-card-val">${car.engine}</div><div class="spec-card-label">Engine</div></div>
+  `;
+  document.getElementById('m-features').innerHTML = car.features.map(f => `<div class="modal-feature">${f}</div>`).join('');
+  // Gallery thumbs
+  document.getElementById('gallery-thumbs').innerHTML = car.imgs.map((img, i) =>
+    `<div class="gallery-thumb ${i===0?'active':''}" onclick="setGallery(${i})"></div>`
+  ).join('');
+  // Financing
+  updateCalc();
+  document.getElementById('car-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('car-modal')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('car-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function setGallery(idx) {
+  currentGalleryIdx = idx;
+  document.getElementById('modal-main-img').src = currentModalCar.imgs[idx];
+  document.querySelectorAll('.gallery-thumb').forEach((t,i) => t.classList.toggle('active', i===idx));
+}
+function prevGallery() {
+  const len = currentModalCar.imgs.length;
+  setGallery((currentGalleryIdx - 1 + len) % len);
+}
+function nextGallery() {
+  setGallery((currentGalleryIdx + 1) % currentModalCar.imgs.length);
+}
+
+function updateCalc() {
+  if (!currentModalCar) return;
+  const dp = parseInt(document.getElementById('dp-slider').value);
+  document.getElementById('dp-pct').textContent = dp;
+  const loanAmt = currentModalCar.price * (1 - dp/100);
+  const rate = 0.145 / 12;
+  const months = 48;
+  const monthly = Math.round(loanAmt * rate * Math.pow(1+rate, months) / (Math.pow(1+rate, months)-1));
+  document.getElementById('m-monthly').textContent = 'KSh ' + monthly.toLocaleString();
+  document.getElementById('calc-result').textContent = 'KSh ' + monthly.toLocaleString() + ' / month for 48 months';
+  document.getElementById('dp-slider').value = dp;
+}
+
+function whatsappEnquiry() {
+  if (!currentModalCar) return;
+  const msg = `Hello, I'm interested in the ${currentModalCar.year} ${currentModalCar.make} ${currentModalCar.model} listed on Gari Prime at ${formatPriceFull(currentModalCar.price)}. Is it still available?`;
+  window.open('https://wa.me/254712000999?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function whatsappCar(id) {
+  const car = cars.find(c => c.id === id);
+  const msg = `Hi, I saw the ${car.year} ${car.make} ${car.model} on Gari Prime. Is it available? Price: ${formatPriceFull(car.price)}`;
+  window.open('https://wa.me/254712000999?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function bookTestDrive() {
+  showToast('Test drive request sent! We\'ll WhatsApp you within 30 minutes.', 'success');
+  closeModalDirect();
+}
+
+function applyFinancing() {
+  showToast('Financing application started! Check your WhatsApp for next steps.', 'info');
+}
+
+// ═══════════════════════════════════════════════
+//  COMPARE
+// ═══════════════════════════════════════════════
+function toggleCompare(e, id) {
+  e.stopPropagation();
+  const car = cars.find(c => c.id === id);
+  const idx = compareList.findIndex(c => c.id === id);
+  if (idx >= 0) {
+    compareList.splice(idx, 1);
+    showToast('Removed from comparison', 'info');
+  } else {
+    if (compareList.length >= 3) {
+      showToast('You can compare up to 3 cars at a time', 'error');
+      return;
+    }
+    compareList.push(car);
+    showToast(`${car.make} ${car.model} added to compare`, 'success');
+  }
+  updateCompareBar();
+  applyFilters();
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById('compare-bar');
+  const slotsEl = document.getElementById('compare-slots');
+  const btn = document.getElementById('compare-now-btn');
+  if (compareList.length === 0) {
+    bar.classList.remove('visible');
+    return;
+  }
+  bar.classList.add('visible');
+  btn.disabled = compareList.length < 2;
+  slotsEl.innerHTML = compareList.map(c =>
+    `<div class="compare-slot filled">${c.make} ${c.model} '${String(c.year).slice(2)} <button class="compare-slot-remove" onclick="removeFromCompare(${c.id})">✕</button></div>`
+  ).join('') + (compareList.length < 3 ? `<div class="compare-slot">+ Add another car</div>` : '');
+}
+
+function removeFromCompare(id) {
+  compareList = compareList.filter(c => c.id !== id);
+  updateCompareBar();
+  applyFilters();
+}
+
+function clearCompare() {
+  compareList = [];
+  updateCompareBar();
+  applyFilters();
+}
+
+function openCompareModal() {
+  if (compareList.length < 2) return;
+  const rows = [
+    ['Price', c => formatPriceFull(c.price), true],
+    ['Year', c => c.year, false],
+    ['Mileage', c => c.mileage.toLocaleString() + ' km', true],
+    ['Engine', c => c.engine, false],
+    ['Fuel', c => c.fuel, false],
+    ['Transmission', c => c.trans, false],
+    ['Drive', c => c.drive, false],
+    ['Body Type', c => c.body, false],
+    ['Colour', c => c.color, false],
+    ['Location', c => c.location.split(',')[0], false],
+    ['Auction Grade', c => c.grade, true],
+  ];
+  let html = '<thead><tr><th>Specification</th>' + compareList.map(c => `<th>${c.make} ${c.year} ${c.model}</th>`).join('') + '</tr></thead><tbody>';
+  rows.forEach(([label, fn, compare]) => {
+    const vals = compareList.map(c => fn(c));
+    html += '<tr><td>' + label + '</td>' + vals.map((v, i) => {
+      let cls = '';
+      if (compare && compareList.length > 1) {
+        // simple winner: lowest price, mileage; highest year, grade
+        if (label === 'Mileage' && v === vals.reduce((a,b) => a < b ? a : b)) cls = 'compare-winner';
+        if (label === 'Year' && v === Math.max(...compareList.map(c => c.year))) cls = 'compare-winner';
+        if (label === 'Auction Grade' && v <= 'A') cls = 'compare-winner';
+        if (label === 'Price' && v === formatPriceFull(Math.min(...compareList.map(c => c.price)))) cls = 'compare-winner';
+      }
+      return `<td class="${cls}">${v}</td>`;
+    }).join('') + '</tr>';
+  });
+  html += '</tbody>';
+  document.getElementById('compare-table').innerHTML = html;
+  document.getElementById('compare-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCompareModal(e) {
+  if (e.target === document.getElementById('compare-modal')) closeCompareModalDirect();
+}
+function closeCompareModalDirect() {
+  document.getElementById('compare-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ═══════════════════════════════════════════════
+//  FORM
+// ═══════════════════════════════════════════════
+let currentStep = 1;
+function nextStep(step) {
+  document.getElementById('panel-' + currentStep).classList.remove('active');
+  document.getElementById('tab-' + currentStep).classList.remove('active');
+  if (step > currentStep) document.getElementById('tab-' + currentStep).classList.add('done');
+  currentStep = step;
+  document.getElementById('panel-' + step).classList.add('active');
+  document.getElementById('tab-' + step).classList.add('active');
+}
+function submitSellForm() {
+  document.getElementById('panel-3').style.display = 'none';
+  document.getElementById('form-success').classList.add('show');
+  document.getElementById('tab-3').classList.remove('active');
+  document.getElementById('tab-3').classList.add('done');
+  showToast('🎉 Your listing has been submitted successfully!', 'success');
+}
+function resetForm() {
+  document.getElementById('panel-3').style.display = 'block';
+  document.getElementById('form-success').classList.remove('show');
+  nextStep(1);
+  document.querySelectorAll('.form-step-tab').forEach(t => { t.classList.remove('done','active'); });
+  document.getElementById('tab-1').classList.add('active');
+}
+function triggerUpload() { document.getElementById('photo-upload').click(); }
+function handlePhotoUpload(input) {
+  if (input.files.length > 0) {
+    showToast(input.files.length + ' photo(s) uploaded successfully!', 'success');
+    document.querySelector('.upload-area p:first-of-type').innerHTML = `<strong>${input.files.length} photo(s) ready to upload</strong>`;
+  }
+}
+
+// ═══════════════════════════════════════════════
+//  HERO SEARCH
+// ═══════════════════════════════════════════════
+function setSearchTab(el, mode) {
+  document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  if (mode === 'sell') { setTimeout(() => scrollToSection('sell'), 300); }
+  if (mode === 'import') { showToast('Japan import service — we\'ll contact you with options!', 'info'); }
+}
+function doHeroSearch() {
+  const make = document.getElementById('hero-make').value;
+  const budget = parseInt(document.getElementById('hero-budget').value) || Infinity;
+  const body = document.getElementById('hero-body').value;
+  if (make) document.getElementById('filter-make').value = make;
+  if (body) document.getElementById('filter-body').value = body;
+  if (budget !== Infinity) document.getElementById('filter-price').value = budget;
+  scrollToSection('listings');
+  applyFilters();
+}
+function quickSearch(term) {
+  const [make] = term.split(' ');
+  document.getElementById('filter-make').value = make;
+  scrollToSection('listings');
+  applyFilters();
+}
+function updateHeroSearch() {}
+
+// ═══════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function openSellModal() { scrollToSection('sell'); }
+
+let toastTimer;
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast toast-' + type + ' show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function toggleMobileMenu() {
+  showToast('Mobile menu — tap any section link to navigate.', 'info');
+}
+
+// ═══════════════════════════════════════════════
+//  NAV SCROLL EFFECT
+// ═══════════════════════════════════════════════
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 80) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  // Scroll animations
+  document.querySelectorAll('.fade-in').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) el.classList.add('visible');
+  });
+});
+
+// ═══════════════════════════════════════════════
+//  KEYBOARD SHORTCUTS
+// ═══════════════════════════════════════════════
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModalDirect();
+    closeCompareModalDirect();
+  }
+  if (e.key === 'ArrowLeft' && currentModalCar && document.getElementById('car-modal').classList.contains('open')) prevGallery();
+  if (e.key === 'ArrowRight' && currentModalCar && document.getElementById('car-modal').classList.contains('open')) nextGallery();
+});
+
+// ═══════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════
+renderCars(cars);
+// Initial fade-in trigger
+setTimeout(() => {
+  document.querySelectorAll('.fade-in').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) el.classList.add('visible');
+  });
+}, 100);
+</script>
+</body>
+</html>
