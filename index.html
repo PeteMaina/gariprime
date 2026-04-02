@@ -2148,6 +2148,24 @@
 <!-- ═══ TOAST ═══ -->
 <div class="toast" id="toast"></div>
 
+<!-- ═══ MVP LAUNCH ALERT ═══ -->
+<div class="modal-overlay" id="mvp-modal" onclick="mvpModalOutsideClick(event)">
+  <div class="modal" style="max-width:720px;">
+    <div class="modal-close" onclick="closeMvpModal()">✕</div>
+    <div style="padding:32px; color:var(--text);">
+      <h2 style="font-family:'Bebas Neue',sans-serif;margin-bottom:14px;"> GARI PRIME MVP — LIVE NOW</h2>
+      <p style="margin-bottom:12px;">Welcome! This site is an MVP (Minimum Viable Product): a fast, working prototype showing core features for feedback.</p>
+      <p style="margin-bottom:12px;">An MVP is a basic build we ship quickly to validate the idea, gather your improvement requests, and iterate before full launch.</p>
+      <p style="margin-bottom:12px;">If you like it, please contact us to proceed: <strong>mainapeter.netlify.app</strong> or WhatsApp <strong>0794797796</strong>. If you don’t like it, send detailed improvement instructions and we’ll work together to upgrade it.</p>
+      <p style="margin-bottom:18px;color:var(--gold);font-weight:700;">⚠️ This MVP will be pulled down by end of day.</p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+        <a class="btn-ghost" href="mailto:peterwahomemaina@gmail.com?subject=MVP%20Feedback" style="text-decoration:none;">✉️ Give Feedback</a>
+        <button class="btn-primary" onclick="closeMvpModal()">👍 Continue</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 // ═══════════════════════════════════════════════
 //  DATA
@@ -2729,15 +2747,40 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closeModalDirect();
     closeCompareModalDirect();
+    closeMvpModal();
   }
   if (e.key === 'ArrowLeft' && currentModalCar && document.getElementById('car-modal').classList.contains('open')) prevGallery();
   if (e.key === 'ArrowRight' && currentModalCar && document.getElementById('car-modal').classList.contains('open')) nextGallery();
 });
 
+function closeMvpModal() {
+  const modal = document.getElementById('mvp-modal');
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  localStorage.setItem('gariPrimeMvpSeen', 'true');
+}
+
+function showMvpModal() {
+  const modal = document.getElementById('mvp-modal');
+  if (!modal) return;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function mvpModalOutsideClick(e) {
+  if (e.target === document.getElementById('mvp-modal')) {
+    closeMvpModal();
+  }
+}
+
 // ═══════════════════════════════════════════════
 //  INIT
 // ═══════════════════════════════════════════════
 renderCars(cars);
+if (!localStorage.getItem('gariPrimeMvpSeen')) {
+  showMvpModal();
+}
 // Initial fade-in trigger
 setTimeout(() => {
   document.querySelectorAll('.fade-in').forEach(el => {
