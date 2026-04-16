@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Donate to Ready Aiders Foundation through M-Pesa, PayPal, or direct outreach and support therapy, nutrition, and digital skills." />
+  <title>Donate | Ready Aiders Foundation</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .donate-layout { display:grid; grid-template-columns:1.2fr 0.8fr; gap:32px; align-items:start; }
+    .donate-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:32px; box-shadow:var(--shadow-sm); }
+    .program-selector { display:flex; flex-direction:column; gap:10px; }
+    .program-option { display:flex; gap:12px; align-items:flex-start; border:2px solid var(--border); border-radius:var(--radius-md); padding:14px 16px; transition:all var(--transition); }
+    .program-option.selected, .program-option:hover { border-color:var(--blue); background:var(--blue-light); }
+    .program-option input { margin-top:4px; accent-color:var(--blue); }
+    .program-option-name { font-weight:700; color:var(--navy); }
+    .program-option-desc { font-size:0.82rem; color:var(--text-light); margin-top:4px; }
+    .summary-box { background:var(--navy); color:var(--white); border-radius:var(--radius-lg); padding:28px; }
+    .summary-row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; color:rgba(255,255,255,0.7); font-size:0.9rem; }
+    .summary-total { display:flex; justify-content:space-between; font-size:1.1rem; font-weight:700; padding-top:12px; margin-top:10px; border-top:1px solid rgba(255,255,255,0.15); }
+    .payment-note { background:var(--cream); border-radius:var(--radius-md); padding:18px; font-size:0.9rem; color:var(--text-light); }
+    @media (max-width: 960px) { .donate-layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="donation-banner" id="donationBanner">
+    <span>Your gift can move from story to action today. <a href="#donate-form">Choose an amount</a></span>
+    <button class="dismiss" id="bannerDismiss" aria-label="Dismiss banner">&times;</button>
+  </div>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" class="nav-logo"><img src="https://readyaiders.ngo/wp-content/uploads/2025/07/Ready-Aiders-New-logo-PNG-1.png" alt="Ready Aiders Foundation" /></a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="about.html" class="nav-link">About Us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a><div class="nav-dropdown"><a href="about.html">Our Story</a><a href="about.html#team">Our Team</a><a href="about.html#partners">Partners</a></div></li>
+          <li class="nav-item"><a href="programs.html" class="nav-link">Our Work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a><div class="nav-dropdown"><a href="programs.html#code-her-future">Code Her Future Kenya</a><a href="programs.html#cleanplate">CleanPlate Nutrition &amp; Therapy</a><a href="programs.html#autism-kenya">Mr. &amp; Miss Autism Kenya</a><a href="programs.html#climate">Autism Champions for Climate</a><a href="programs.html#kindkapture">KindKapture</a></div></li>
+          <li class="nav-item"><a href="impact.html" class="nav-link">Our Effect<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a><div class="nav-dropdown"><a href="journal.html">The Ready Aiders Journal</a><a href="stories.html">Stories From Our Alumni</a><a href="impact.html">Impact Snapshot</a></div></li>
+          <li class="nav-item"><a href="get-involved.html" class="nav-link">Get Involved</a></li>
+        </ul>
+        <div class="flex-gap"><div class="lang-toggle"><button class="lang-btn active" type="button" data-lang="en">EN</button><button class="lang-btn" type="button" data-lang="sw">SW</button></div><a href="donate.html" class="nav-cta">Donate</a><button class="nav-hamburger" id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button></div>
+      </nav>
+    </div>
+  </div>
+  <div class="nav-mobile" id="mobileNav">
+    <button id="mobileClose" aria-label="Close menu" style="position:absolute;top:20px;right:20px;font-size:1.5rem;color:var(--navy);">&times;</button>
+    <a href="index.html" class="nav-mobile-link">Home</a>
+    <a href="#donate-form" class="nav-mobile-link">Donate form</a>
+    <a href="#payment-options" class="nav-mobile-link">Payment options</a>
+    <a href="get-involved.html" class="nav-mobile-link">Get Involved</a>
+  </div>
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="donate-heading">
+      <div class="container page-hero-content">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Donate</span></div>
+        <div class="page-hero-tag section-tag" style="color:rgba(255,255,255,0.9);">Support Care and Code</div>
+        <h1 class="display-lg" id="donate-heading">Fund dignity. Fund access. Fund the next outcome.</h1>
+        <p>Support therapy, nutrition, autism advocacy, and digital skills through a cleaner giving journey built for trust and clarity.</p>
+      </div>
+    </section>
+    <section class="section" id="donate-form">
+      <div class="container donate-layout">
+        <div class="donate-card fade-up">
+          <h2 class="display-sm mb-24">Choose your gift</h2>
+          <div class="form-group">
+            <label class="form-label">Donation frequency</label>
+            <div class="payment-tabs">
+              <button type="button" class="payment-tab active">One-time</button>
+              <button type="button" class="payment-tab">Monthly</button>
+              <button type="button" class="payment-tab">Annual</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Select amount</label>
+            <div class="amount-grid">
+              <button class="amount-btn selected" type="button" data-amount="500"><span>KSh 500</span><div class="amount-impact">Feeds a child for a week</div></button>
+              <button class="amount-btn" type="button" data-amount="1500"><span>KSh 1,500</span><div class="amount-impact">Funds one therapy session</div></button>
+              <button class="amount-btn" type="button" data-amount="3000"><span>KSh 3,000</span><div class="amount-impact">Supports digital training for a month</div></button>
+              <button class="amount-btn" type="button" data-amount="5000"><span>KSh 5,000</span><div class="amount-impact">Supports advocacy winners</div></button>
+              <button class="amount-btn" type="button" data-amount="10000"><span>KSh 10,000</span><div class="amount-impact">Helps underwrite a full support cycle</div></button>
+              <button class="amount-btn" type="button" data-amount="0"><span>Custom</span><div class="amount-impact">Enter your own amount</div></button>
+            </div>
+            <input id="customAmount" class="form-input mt-16" type="number" min="100" step="100" placeholder="Enter custom amount in KSh" />
+            <input id="donationAmount" type="hidden" value="500" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Allocate to a program</label>
+            <div class="program-selector">
+              <label class="program-option selected"><input type="radio" name="program" value="general" checked /><div><div class="program-option-name">Where needed most</div><div class="program-option-desc">Ready Aiders directs your gift to the most urgent active need.</div></div></label>
+              <label class="program-option"><input type="radio" name="program" value="codeherfuture" /><div><div class="program-option-name">Code Her Future Kenya</div><div class="program-option-desc">Digital skills and employability support for girls.</div></div></label>
+              <label class="program-option"><input type="radio" name="program" value="cleanplate" /><div><div class="program-option-name">CleanPlate Nutrition &amp; Therapy</div><div class="program-option-desc">Nutrition support, therapy access, and caregiver relief.</div></div></label>
+              <label class="program-option"><input type="radio" name="program" value="autism" /><div><div class="program-option-name">Autism advocacy</div><div class="program-option-desc">Awareness events, inclusion campaigns, and family support.</div></div></label>
+            </div>
+          </div>
+        </div>
+        <aside class="summary-box fade-up">
+          <div class="section-tag" style="color:rgba(255,255,255,0.85);">Donation Summary</div>
+          <div class="summary-row"><span>Gift type</span><span>One-time</span></div>
+          <div class="summary-row"><span>Program</span><span id="summaryProgram">Where needed most</span></div>
+          <div class="summary-row"><span>Impact</span><span id="donationImpact">Feeds a child for a week</span></div>
+          <div class="summary-total"><span>Total</span><span id="donationSummaryAmount">KSh 500</span></div>
+          <div class="payment-note mt-24" id="payment-options">
+            <strong style="display:block;color:var(--navy);margin-bottom:8px;">Payment options</strong>
+            <p style="margin-bottom:10px;">M-Pesa Paybill: <strong>4041475</strong></p>
+            <p style="margin-bottom:10px;">Account number: <strong>Donation</strong></p>
+            <p style="margin-bottom:10px;">PayPal / card support: <a href="https://goto.gg/53822" target="_blank" rel="noopener">Use the secure giving link</a></p>
+            <p>Email <a href="mailto:info@readyaiders.ngo">info@readyaiders.ngo</a> for bank-transfer coordination or institutional giving.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="section bg-cream">
+      <div class="container article-grid">
+        <article class="card fade-up"><h3 class="display-sm mb-16">KSh 500</h3><p class="body-md text-light">Feeds a child for one week through the Foundation's support ecosystem.</p></article>
+        <article class="card fade-up"><h3 class="display-sm mb-16">KSh 1,500</h3><p class="body-md text-light">Helps fund a therapy session for a child who needs consistent support.</p></article>
+        <article class="card fade-up"><h3 class="display-sm mb-16">KSh 3,000</h3><p class="body-md text-light">Supports a month of digital skills access for a girl in training.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="https://readyaiders.ngo/wp-content/uploads/2025/07/Ready-Aiders-New-logo-PNG-1.png" alt="Ready Aiders Foundation" /><p>The giving page is designed to make confidence and conversion feel natural, not forced.</p><div class="footer-social"><a href="https://www.facebook.com/readyaiders" target="_blank" rel="noopener" aria-label="Facebook">FB</a><a href="https://www.instagram.com/readyaiders" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://x.com/readyaiders" target="_blank" rel="noopener" aria-label="X">X</a><a href="https://www.youtube.com/@readyaiderstv5088" target="_blank" rel="noopener" aria-label="YouTube">YT</a></div></div>
+        <div class="footer-col"><h3 class="footer-col-title">Explore</h3><ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="impact.html">Impact</a></li><li><a href="get-involved.html">Get Involved</a></li></ul></div>
+        <div class="footer-col"><h3 class="footer-col-title">Contact</h3><div class="footer-contact-item"><div><strong>Email</strong><a href="mailto:info@readyaiders.ngo">info@readyaiders.ngo</a></div></div><div class="footer-contact-item"><div><strong>Call</strong><a href="tel:+254705526422">+254 705 526 422</a></div></div></div>
+        <div class="footer-col"><h3 class="footer-col-title">Support</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><div>&copy; 2026 Ready Aiders Foundation</div><div class="footer-bottom-links"><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a></div></div>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
